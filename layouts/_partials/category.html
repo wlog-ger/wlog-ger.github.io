@@ -1,0 +1,6 @@
+{{- /* 글이 posts/ 바로 아래가 아니라 분야 폴더 안에 있으면 그 분야 이름을 링크로 */ -}}
+{{- with .Parent -}}
+  {{- if and (eq .Section "posts") (ne .RelPermalink ((site.GetPage "/posts").RelPermalink)) -}}
+    <a class="category" href="{{ .RelPermalink }}">{{ .Title }}</a>
+  {{- end -}}
+{{- end -}}

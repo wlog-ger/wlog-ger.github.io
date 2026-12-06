@@ -325,3 +325,20 @@ details.callout:not([open]) { padding-bottom: 10px; }
   .site-logo { width: 32px; height: 32px; }
   .callout { padding: 12px 14px 4px 16px; }
 }
+
+/* 분야 */
+.categories { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; }
+.categories a {
+  font-family: var(--hand); font-weight: 700; font-size: 1.2rem; line-height: 1.6;
+  padding: 1px 14px; border-radius: 999px; text-decoration: none;
+  color: var(--muted); border: 1.5px dashed var(--line);
+}
+.categories a small { font-size: 0.9rem; opacity: .7; margin-left: 2px; }
+.categories a:hover { color: var(--text); border-color: var(--accent); }
+.categories a.active { color: var(--text); background: var(--highlight); border-color: transparent; }
+.category {
+  display: inline-block; font-family: var(--hand); font-weight: 700; font-size: 1.15rem;
+  color: var(--accent); text-decoration: none; margin-bottom: 2px;
+}
+.category::before { content: "📁 "; font-size: 0.85em; }
+.post-item-date .category { font-size: 1.05rem; margin-top: 2px; }

@@ -3,11 +3,12 @@ title: "Perron's method (한국어)"
 date: 2026-12-06
 description: "경계값 아래에 놓인 subharmonic function을 전부 모아 그 supremum을 잡으면 Dirichlet problem의 해가 된다. 그리고 경계에서는 무엇이 잘못될 수 있는지."
 tags: ["PDE", "harmonic function", "Perron's method"]
+aliases: ["/posts/perrons-method-ko/"]
 toc: true
 draft: false
 ---
 
-[Read in English](/posts/perrons-method/)
+[Read in English](/posts/pde/perrons-method/)
 
 **Perron's method**는 bounded domain에서 Laplacian의 Dirichlet problem을, 모든 연속인 경계값 $g$에 대해 푸는 방법이에요. $\partial\Omega$ 위에서 $g$ 아래에 놓인 subharmonic function을 **전부** 모아 그 supremum을 잡아요. 쓰는 도구는 comparison(maximum principle)과 공 위에서의 해(Poisson integral) 두 가지뿐이고, 부분적분은 한 번도 쓰지 않아요. 그래서 이 방법은 viscosity solution을 통해 nondivergence equation과 fully nonlinear equation으로 그대로 옮겨 갈 수 있어요.
 

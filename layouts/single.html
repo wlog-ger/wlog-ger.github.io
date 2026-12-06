@@ -3,7 +3,8 @@
   {{ $en := eq .Params.lang "en" }}
   <article class="post">
     {{ if $isPost }}
-      <div class="post-date">{{ if $en }}{{ .Date.Format "January 2, 2006" }} <span class="reading">· {{ .ReadingTime }} min read</span>{{ else }}{{ .Date.Format "2006년 1월 2일" }} <span class="reading">· 읽는 데 {{ .ReadingTime }}분</span>{{ end }}</div>
+      {{ partial "category.html" . }}
+      <div class="post-date">{{ if $en }}{{ .Date.Format "January 2, 2006" }} <span class="reading">· {{ partial "reading-time.html" . }} min read</span>{{ else }}{{ .Date.Format "2006년 1월 2일" }} <span class="reading">· 읽는 데 {{ partial "reading-time.html" . }}분</span>{{ end }}</div>
     {{ end }}
     <h1 class="page-title">{{ .Title }}</h1>
     {{ if $isPost }}

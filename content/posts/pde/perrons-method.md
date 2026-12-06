@@ -4,11 +4,12 @@ date: 2026-12-06
 description: "Solve the Dirichlet problem by taking the supremum of every subharmonic function below the boundary data — and see what can go wrong at the boundary."
 tags: ["PDE", "harmonic function", "Perron's method"]
 lang: en
+aliases: ["/posts/perrons-method/"]
 toc: true
 draft: false
 ---
 
-[한국어로 읽기](/posts/perrons-method-ko/)
+[한국어로 읽기](/posts/pde/perrons-method-ko/)
 
 **Perron's method** solves the Dirichlet problem for the Laplacian on a bounded domain, for every continuous boundary datum $g$, by taking the supremum of **all** subharmonic functions lying below $g$ on $\partial\Omega$. It uses only comparison (the maximum principle) and solvability on balls (the Poisson integral), never integration by parts. That is why it carries over to nondivergence and fully nonlinear equations, through viscosity solutions.
 

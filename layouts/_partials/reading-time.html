@@ -1,0 +1,7 @@
+{{- /* 수식($...$)을 빼고 읽는 시간 계산: 한글은 500자/분, 그 밖의 영어 단어는 220단어/분 */ -}}
+{{- $txt := replaceRE `(?s)\$\$.*?\$\$` "" .Plain -}}
+{{- $txt = replaceRE `\$[^$]*\$` "" $txt -}}
+{{- $hangul := len (findRE `\p{Hangul}` $txt) -}}
+{{- $words := countwords (replaceRE `\p{Hangul}+` " " $txt) -}}
+{{- $m := math.Ceil (add (div (float $hangul) 500) (div (float $words) 220)) -}}
+{{- math.Max 1 $m | int -}}
