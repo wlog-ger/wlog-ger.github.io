@@ -1,0 +1,68 @@
+:root {
+  --text: #1f2328;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #1d4ed8;
+  --bg: #ffffff;
+  --code-bg: #f6f8fa;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e6e6e6;
+    --muted: #9ca3af;
+    --line: #2f343b;
+    --accent: #7aa2ff;
+    --bg: #15171a;
+    --code-bg: #1f2227;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+.site-header { border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.site-title { font-weight: 700; font-size: 1.15rem; color: var(--text); }
+.site-header nav a { margin-left: 20px; color: var(--muted); }
+.site-header nav a:hover { color: var(--text); text-decoration: none; }
+
+main.wrap { padding-top: 40px; padding-bottom: 64px; min-height: 70vh; }
+
+.intro { color: var(--muted); margin-bottom: 40px; }
+.section-title { font-size: 1rem; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
+.page-title { font-size: 1.9rem; line-height: 1.35; margin: 0 0 8px; }
+
+.post-item { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.post-item-title { font-size: 1.2rem; font-weight: 600; color: var(--text); }
+.summary { margin: 4px 0 0; color: var(--muted); }
+.meta { color: var(--muted); font-size: 0.9rem; }
+.muted { color: var(--muted); }
+
+.post .meta { margin-bottom: 32px; }
+.content h2 { font-size: 1.35rem; margin-top: 2.2em; }
+.content h3 { font-size: 1.15rem; margin-top: 1.8em; }
+.content img { max-width: 100%; height: auto; }
+.content blockquote { margin: 1.5em 0; padding: 0 1em; border-left: 3px solid var(--line); color: var(--muted); }
+.content code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 8px; overflow-x: auto; }
+.content pre code { background: none; padding: 0; }
+.content hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+
+/* 긴 display 수식은 가로 스크롤 */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+.pager { display: flex; justify-content: space-between; margin-top: 32px; color: var(--muted); }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; padding: 24px 0; }

@@ -1,0 +1,16 @@
+{{ define "main" }}
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ .Content }}
+  {{ range .Paginator.Pages }}
+    {{ partial "post-item.html" . }}
+  {{ end }}
+  {{ with .Paginator }}
+    {{ if gt .TotalPages 1 }}
+      <nav class="pager">
+        {{ with .Prev }}<a href="{{ .URL }}">← 이전</a>{{ end }}
+        <span>{{ .PageNumber }} / {{ .TotalPages }}</span>
+        {{ with .Next }}<a href="{{ .URL }}">다음 →</a>{{ end }}
+      </nav>
+    {{ end }}
+  {{ end }}
+{{ end }}

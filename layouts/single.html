@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <article class="post">
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{ if .IsPage }}{{ if eq .Section "posts" }}
+      <div class="meta">
+        {{ .Date.Format "2006. 1. 2." }}
+        {{ with .Params.tags }} · {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ "tags/" | relURL }}{{ $t | urlize }}/">{{ $t }}</a>{{ end }}{{ end }}
+      </div>
+    {{ end }}{{ end }}
+    <div class="content">
+      {{ .Content }}
+    </div>
+  </article>
+{{ end }}

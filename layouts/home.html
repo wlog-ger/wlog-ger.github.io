@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <section class="intro">
+    {{ .Content }}
+  </section>
+
+  <h2 class="section-title">최근 글</h2>
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  {{ range first 10 $posts }}
+    {{ partial "post-item.html" . }}
+  {{ else }}
+    <p class="muted">아직 글이 없어요.</p>
+  {{ end }}
+{{ end }}
