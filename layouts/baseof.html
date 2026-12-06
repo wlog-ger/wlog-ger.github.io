@@ -6,21 +6,24 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+      <a class="site-title" href="{{ "/" | relURL }}"><span>{{ site.Title }}</span></a>
       <nav>
+        {{ $current := . }}
         {{ range site.Menus.main }}
-          <a href="{{ .URL }}">{{ .Name }}</a>
+          <a href="{{ .URL }}"{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} class="active"{{ end }}>{{ .Name }}</a>
         {{ end }}
       </nav>
     </div>
   </header>
 
   <main class="wrap">
-    {{ block "main" . }}{{ end }}
+    <div class="paper">
+      {{ block "main" . }}{{ end }}
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">© {{ now.Year }} {{ site.Params.author }}</div>
+    <div class="wrap">© {{ now.Year }} {{ site.Params.author }} · {{ site.Params.description }}</div>
   </footer>
 
   {{ partial "math.html" . }}

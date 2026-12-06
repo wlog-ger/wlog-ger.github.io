@@ -1,14 +1,22 @@
 {{ define "main" }}
   <article class="post">
+    {{ if eq .Section "posts" }}
+      <div class="post-date">{{ .Date.Format "2006년 1월 2일" }}</div>
+    {{ end }}
     <h1 class="page-title">{{ .Title }}</h1>
-    {{ if .IsPage }}{{ if eq .Section "posts" }}
-      <div class="meta">
-        {{ .Date.Format "2006. 1. 2." }}
-        {{ with .Params.tags }} · {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ "tags/" | relURL }}{{ $t | urlize }}/">{{ $t }}</a>{{ end }}{{ end }}
-      </div>
-    {{ end }}{{ end }}
+    {{ if eq .Section "posts" }}
+      {{ with .Params.tags }}
+        <div class="tags">{{ range . }}<a class="tag" href="{{ "tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}</div>
+      {{ end }}
+    {{ end }}
     <div class="content">
       {{ .Content }}
     </div>
+    {{ if and (eq .Section "posts") (or .PrevInSection .NextInSection) }}
+      <nav class="post-nav">
+        {{ with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+        {{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+      </nav>
+    {{ end }}
   </article>
 {{ end }}

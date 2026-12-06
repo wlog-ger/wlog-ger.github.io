@@ -1,0 +1,8 @@
+{{- /* Obsidian이 넣는 이미지 경로(static/images/x.png, ../../static/images/x.png)를 사이트 경로(/images/x.png)로 바꿉니다. */ -}}
+{{- $src := .Destination -}}
+{{- if not (strings.HasPrefix $src "http") -}}
+  {{- $src = replaceRE `^(\.\./)*/?static/` "/" $src -}}
+  {{- $src = $src | relURL -}}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">
+{{- /**/ -}}
