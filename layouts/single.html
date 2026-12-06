@@ -1,8 +1,9 @@
 {{ define "main" }}
   {{ $isPost := eq .Section "posts" }}
+  {{ $en := eq .Params.lang "en" }}
   <article class="post">
     {{ if $isPost }}
-      <div class="post-date">{{ .Date.Format "2006년 1월 2일" }} <span class="reading">· 읽는 데 {{ .ReadingTime }}분</span></div>
+      <div class="post-date">{{ if $en }}{{ .Date.Format "January 2, 2006" }} <span class="reading">· {{ .ReadingTime }} min read</span>{{ else }}{{ .Date.Format "2006년 1월 2일" }} <span class="reading">· 읽는 데 {{ .ReadingTime }}분</span>{{ end }}</div>
     {{ end }}
     <h1 class="page-title">{{ .Title }}</h1>
     {{ if $isPost }}
@@ -14,7 +15,7 @@
 
     {{ if and .Params.toc (ne .TableOfContents "<nav id=\"TableOfContents\"></nav>") }}
       <aside class="toc">
-        <div class="toc-label">목차</div>
+        <div class="toc-label">{{ if $en }}Contents{{ else }}목차{{ end }}</div>
         {{ .TableOfContents }}
       </aside>
     {{ end }}
@@ -24,7 +25,7 @@
     </div>
 
     {{ if $isPost }}
-      <div class="post-end"><a href="#top">↑ 맨 위로</a></div>
+      <div class="post-end"><a href="#top">↑ {{ if $en }}Back to top{{ else }}맨 위로{{ end }}</a></div>
       {{ if or .PrevInSection .NextInSection }}
         <nav class="post-nav">
           {{ with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}"><small>이전 글</small>{{ .Title }}</a>{{ else }}<span></span>{{ end }}

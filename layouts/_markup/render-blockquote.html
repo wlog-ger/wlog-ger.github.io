@@ -19,6 +19,22 @@
       "success" "결론" "cite" "출처"
       "summary" "요약" "abstract" "요약" "tldr" "요약"
       "quote" "인용" -}}
+  {{- $en := dict
+      "definition" "Definition" "def" "Definition"
+      "theorem" "Theorem" "thm" "Theorem"
+      "lemma" "Lemma" "lem" "Lemma"
+      "proposition" "Proposition" "prop" "Proposition"
+      "corollary" "Corollary" "cor" "Corollary"
+      "proof" "Proof"
+      "example" "Example" "ex" "Example" "exercise" "Exercise"
+      "remark" "Remark" "rmk" "Remark" "note" "Note" "info" "Note"
+      "question" "Question" "faq" "Question" "q" "Question"
+      "tip" "Tip" "hint" "Hint"
+      "warning" "Warning" "warn" "Warning" "caution" "Caution" "important" "Important"
+      "summary" "Summary" "abstract" "Summary" "tldr" "Summary"
+      "success" "Conclusion" "cite" "Source" "quote" "Quote" -}}
+  {{- /* 글 머리말에 lang: en 이 있으면 상자 이름을 영어로 */ -}}
+  {{- if eq .Page.Params.lang "en" }}{{ $labels = $en }}{{ end -}}
   {{- $type := lower .AlertType -}}
   {{- $label := index $labels $type | default (strings.FirstUpper $type) -}}
   {{- $kind := "note" -}}
@@ -33,7 +49,7 @@
   {{- $gen := `^(Definition|Theorem|Proposition|Lemma|Corollary|Proof|Remark|Example|Exercise|Problem|Note|Question|Warning)` -}}
   {{- $title = replaceRE (printf `%s\s*\((.*)\)\s*$` $gen) "$2" $title -}}
   {{- $title = replaceRE (printf `%s\s*$` $gen) "" $title -}}
-  {{- if and (eq $kind "proof") (eq $title "Solution") }}{{ $label = "풀이" }}{{ $title = "" }}{{ end -}}
+  {{- if and (eq $kind "proof") (eq $title "Solution") }}{{ $label = cond (eq .Page.Params.lang "en") "Solution" "풀이" }}{{ $title = "" }}{{ end -}}
   {{- $head := printf `<span class="callout-label">%s</span>%s` $label (cond (ne $title "") (printf ` <span class="callout-title">%s</span>` ($title | htmlEscape)) "") -}}
   {{- if .AlertSign -}}
 <details class="callout callout-{{ $kind }}"{{ if eq .AlertSign "+" }} open{{ end }}>
