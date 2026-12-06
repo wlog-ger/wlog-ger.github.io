@@ -12,13 +12,31 @@ draft: false
 
 **Perron's method**는 bounded domain에서 Laplacian의 Dirichlet problem을, 모든 연속인 경계값 $g$에 대해 푸는 방법이에요. $\partial\Omega$ 위에서 $g$ 아래에 놓인 subharmonic function을 **전부** 모아 그 supremum을 잡아요. 쓰는 도구는 comparison(maximum principle)과 공 위에서의 해(Poisson integral) 두 가지뿐이고, 부분적분은 한 번도 쓰지 않아요. 그래서 이 방법은 viscosity solution을 통해 nondivergence equation과 fully nonlinear equation으로 그대로 옮겨 갈 수 있어요.
 
-> [!abstract] 글의 흐름
-> - §1–2: 부분적분 없는 방법이 왜 필요한지, 그리고 풀려는 문제.
-> - §3–4: $C^0$-subharmonic function과 도구들 (Poisson integral, Harnack, compactness).
-> - §5: Perron function은 harmonic이다.
-> - §6: 같은 아이디어를 viscosity solution의 언어로.
-> - §7–9: 경계값 — barrier, regular/irregular point, 그리고 solvability theorem.
-> - §10: obstacle problem 맛보기.
+## 0. 목표와 전략
+
+**문제.** bounded domain $\Omega\subset\mathbb R^n$와 $g\in C(\partial\Omega)$가 주어졌을 때, 다음을 만족하는 $u\in C^2(\Omega)\cap C(\overline\Omega)$를 찾아요.
+$$
+\tag{$\ast$}
+\begin{cases}
+\Delta u=0 & \text{in }\Omega,\\
+u=g & \text{on }\partial\Omega.
+\end{cases}
+$$
+
+> [!thm] Main theorem (solvability of the Dirichlet problem)
+> $\Omega$가 bounded라고 해요. $\partial\Omega$의 모든 점이 regular이면 — 특히 $\Omega$가 exterior sphere condition을 만족하면, 예를 들어 $\partial\Omega\in C^2$이면 — 모든 $g\in C(\partial\Omega)$에 대해 $(\ast)$의 해가 유일하게 존재하고, 그 해가 Perron function이에요. 역으로, 모든 연속인 $g$에 대해 $(\ast)$가 풀리면 모든 경계점이 regular예요.
+
+**후보.**
+$$\mathcal A:=\big\{v\in C(\overline\Omega):\ v\ \text{is }C^0\text{-subharmonic in }\Omega,\ v\le g\text{ on }\partial\Omega\big\},\qquad u(x):=\sup_{v\in\mathcal A}v(x)$$
+를 각각 **Perron class**, **Perron function**이라고 해요. Comparison에 의해 모든 $v\in\mathcal A$는 $\partial\Omega$에서 $w\ge g$인 어떤 harmonic $w$보다도 아래에 있으니, $u$는 해가 될 수 있는 가장 큰 함수예요. 증명은 서로 독립인 세 질문으로 나뉘어요.
+
+| | 질문 | 답 | 위치 |
+|---|---|---|---|
+| (A) | $u$는 $\Omega$에서 harmonic인가? | 항상 | §4, Theorem A |
+| (B) | $x\to x_0\in\partial\Omega$일 때 $u(x)\to g(x_0)$인가? | 모든 regular point에서 | §5, Theorem B |
+| (C) | 어떤 경계점이 regular인가? | 예: exterior ball이 있는 모든 점 | §6 |
+
+§7에서 (A)–(C)를 조립해 main theorem을 증명해요. §§2–3은 (A)와 (B)에 필요한 재료예요. $C^0$-subharmonic function, 그리고 두 종류의 도구인 공 위에서의 solvability (§3A)와 Harnack $\Rightarrow$ compactness 사슬 (§3B)이에요. §1은 이런 방법이 왜 필요한지 설명하고, §8은 main theorem에는 필요 없는 관련 주제 두 가지를 다뤄요.
 
 ---
 
@@ -45,7 +63,7 @@ $$K=\lambda_1\cdots\lambda_n=\frac{\det(D^2u)}{\big(1+|\nabla u|^2\big)^{\frac{n
 
 **어떻게 이어지나.** 이것들은 Caffarelli–Cabré §2.3 (pp.17–18)에 나오는 예들이에요: Pucci, Bellman, Isaacs equation, Monge–Ampère equation, 그리고 Gauss curvature를 주는 방정식 $\det D^2u=K(x)(1+|Du|^2)^{(n+2)/2}$. Family $\{L_\alpha\}$가 eigenvalue가 $[\lambda,\Lambda]$에 있는 $A$에 대한 operator $\operatorname{tr}(AD^2u)$ **전부**로 이루어져 있으면, $\mathcal M^\pm$는 **Pucci's extremal operator**가 돼요 (같은 책 (2.4)–(2.5), p.15). Bellman operator는 $D^2u$에 대해 concave이거나 convex이고, Isaacs operator는 둘 다 아니에요. Gauss curvature equation은 strictly convex인 $u$에 대해서만 elliptic이에요.
 
-Nondivergence equation은 부분적분을 할 수 없어서, monotone iteration 뒤에 있는 weak formulation($H^1_0$에서의 sub-/supersolution, Evans §9.3)을 쓸 수 없어요. 남는 것은 **순서 구조(order structure)**, 즉 sub-/supersolution과 comparison이에요. 이게 Perron's method(§§3–5)와 viscosity solution(§6)의 출발점이에요.
+Nondivergence equation은 부분적분을 할 수 없어서, monotone iteration 뒤에 있는 weak formulation($H^1_0$에서의 sub-/supersolution, Evans §9.3)을 쓸 수 없어요. 남는 것은 **순서 구조(order structure)**, 즉 sub-/supersolution과 comparison이에요. 이게 Perron's method(§§2–4)와 viscosity solution(§8.1)의 출발점이에요.
 
 ### Perron vs. monotone iteration
 
@@ -63,21 +81,7 @@ Monotone iteration은 subsolution 하나에서 출발한 증가 수열 하나를
 
 ---
 
-## 2. 문제
-
-다음을 만족하는 harmonic $u$를 찾아요.
-$$
-\tag{$\ast$}
-\begin{cases}
-\Delta u=0 & \text{in }\Omega,\\
-u=g & \text{on }\partial\Omega,
-\end{cases}
-\qquad g\in C(\partial\Omega),\ \Omega\text{ bounded.}
-$$
-
----
-
-## 3. $C^0$-subharmonic function
+## 2. $C^0$-subharmonic function
 
 머릿속에 둘 그림: $\Delta u=0$의 해 아래에 놓인 subsolution $\underline u$를 해 쪽으로 밀어 올리는 모습.
 
@@ -112,7 +116,7 @@ Gilbarg–Trudinger의 성질 (iii) (§2.8, p.24)이에요. 유한 개의 maximu
 **참고.** $u_\alpha$가 $C^0$-superharmonic이고 $\inf_\alpha u_\alpha$가 locally bounded below이면, $\inf_\alpha u_\alpha$는 super-mean value inequality를 만족해요. 이때도 연속성은 없을 수 있어요.
 
 > [!rmk] Semicontinuous sub-/superharmonic function
-> 연속함수 밖으로 넓히면, **subharmonic** function은 sub-mean value inequality를 만족하는 **upper** semicontinuous $u$이고, **superharmonic** function은 super-mean value inequality를 만족하는 **lower** semicontinuous $u$예요. Maximum principle을 성립시키는 것은 upper semicontinuity예요. 그런 함수는 compact set에서 최댓값을 가지거든요. Lower semicontinuity로는 maximum principle이 깨져요. 예를 들어 $\Omega$에서 $u\equiv1$, $\partial\Omega$에서 $u=0$으로 두면 $\overline\Omega$에서 lower semicontinuous이고 $\Omega$ 안의 모든 공에서 sub-mean value inequality를 만족하지만, $\max_{\overline\Omega}u=1>0=\max_{\partial\Omega}u$예요. 그래서 subharmonic function들의 supremum은 그 upper semicontinuous regularization으로 바꿔서 다뤄요 (§6).
+> 연속함수 밖으로 넓히면, **subharmonic** function은 sub-mean value inequality를 만족하는 **upper** semicontinuous $u$이고, **superharmonic** function은 super-mean value inequality를 만족하는 **lower** semicontinuous $u$예요. Maximum principle을 성립시키는 것은 upper semicontinuity예요. 그런 함수는 compact set에서 최댓값을 가지거든요. Lower semicontinuity로는 maximum principle이 깨져요. 예를 들어 $\Omega$에서 $u\equiv1$, $\partial\Omega$에서 $u=0$으로 두면 $\overline\Omega$에서 lower semicontinuous이고 $\Omega$ 안의 모든 공에서 sub-mean value inequality를 만족하지만, $\max_{\overline\Omega}u=1>0=\max_{\partial\Omega}u$예요. 그래서 subharmonic function들의 supremum은 그 upper semicontinuous regularization으로 바꿔서 다뤄요 (§8.1).
 
 > [!ex] Subharmonic $\iff$ 같은 경계값을 갖는 harmonic function 아래에 있음
 > $u\in C(\Omega)$가 $C^0$-subharmonic일 **필요충분조건**은, $\overline{B}\subset\Omega$인 모든 공과 $\partial B$에서 $u\le h$인 모든 harmonic $h\in C(\overline B)$에 대해 $B$에서 $u\le h$인 것이에요.
@@ -128,11 +132,31 @@ Gilbarg–Trudinger의 성질 (iii) (§2.8, p.24)이에요. 유한 개의 maximu
 
 ---
 
-## 4. 도구: Poisson integral, Harnack, oscillation decay, compactness
+## 3. 도구
+
+두 종류의 도구를 쓰는데, 서로 의존하지 않아요.
+
+### 3A. 공 위에서 풀린다
+
+§4의 harmonic lifting과 아래 lemma는 한 가지 사실에 기대요. 공 위에서는 연속인 경계값에 대한 Dirichlet problem을 명시적인 식으로 풀 수 있다는 거예요.
 
 **① 명시적인 domain.** $\Omega=B_R$이나 $\mathbb R^n_+$이면 Green's function을 알고 있어서
 $$u(x)=\int_{\partial\Omega}P(x,y)\,g(y)\,dS(y),\qquad P=-\partial_{\nu_y}G$$
 로 쓸 수 있어요 (Evans의 부호 규약 $-\Delta\Phi=\delta_0$). 공에서는 $P(x,y)=\dfrac{R^2-|x|^2}{n\alpha(n)R\,|x-y|^n}$인데, 이건 $x-y$만의 함수가 **아니에요** (Evans §2.2.4, pp.33–41). 자세한 내용은 [Green's function과 Poisson's formula](/posts/pde/greens-function-ko/) 글에 정리했어요.
+
+> [!lem] Lemma ($C^0$-harmonic $\Rightarrow$ harmonic)
+> $u\in C(\Omega)$가 모든 공에서 mean value property를 가지면, $u$는 $\Omega$에서 harmonic이고 실은 $C^\infty$예요.
+
+> [!proof]- Proof
+> $\overline{B_{2R}(x)}\subset\Omega$인 $x\in\Omega$를 잡고, $h$를 $B_R(x)$에서 $u$의 Poisson integral로 둬요.
+> $$\Delta h=0\ \text{ in }B_R(x),\qquad h=u\ \text{ on }\partial B_R(x),\qquad h(y)=\int_{\partial B_R(x)}P(y,z)\,u(z)\,dS(z) .$$
+> **Comparison principle:** $u,v\in C(\overline B)$가 공 $B$에서 둘 다 mean value property를 갖고 $\partial B$에서 $u\le v$이면, $B$에서 $u\le v$예요 (mean value property를 갖는 $u-v$에 maximum principle을 적용). 특히 주어진 경계값을 갖는 그런 해는 많아야 하나예요. $u$와 $h$는 둘 다 mean value property를 갖고 $\partial B_R(x)$에서 같으므로 $B_R(x)$에서 $u\equiv h$이고, 따라서 $x$ 근처에서 $u\in C^2$, $\Delta u=0$이에요. $\blacksquare$
+>
+> Gilbarg–Trudinger의 Theorem 2.7 (p.21) 증명이에요. Evans는 smoothness를 다르게 보여요 (Theorem 6, p.28). Mean value property에 의해 $u=\eta_\varepsilon\ast u$이므로 $u$는 $C^\infty$예요.
+
+### 3B. Harnack $\Rightarrow$ Hölder $\Rightarrow$ compactness
+
+Theorem A에서 lifting들의 수렴하는 subsequence를 뽑을 수 있게 해주는 사슬이에요.
 
 **② Harnack's inequality.** $u$가 $B_{2R}\subset\Omega$에서 harmonic이고 $u\ge0$이면
 $$\sup_{B_R}u\ \le\ C\,\inf_{B_R}u ,\qquad C=C(n).$$
@@ -151,19 +175,40 @@ $$\operatorname{osc}_{B_R}u\ \le\ \gamma\,\operatorname{osc}_{B_{2R}}u$$
 > $$\big(M(2R)-m(2R)\big)+\big(M(R)-m(R)\big)\ \le\ C\Big(\big(M(2R)-m(2R)\big)-\big(M(R)-m(R)\big)\Big)$$
 > 이므로 $(C+1)\operatorname{osc}_{B_R}u\le(C-1)\operatorname{osc}_{B_{2R}}u$, 즉 $\gamma=\dfrac{C-1}{C+1}<1$이에요. $\blacksquare$
 
-**④ Hölder continuity** (좋은 연습문제예요). ③을 반복하면 $\alpha\in(0,1)$이 있어서
+**③′ Dyadic 감소에서 거듭제곱 감소로.** ③은 반지름을 반으로 줄일 때의 oscillation만 통제해요. Hölder continuity에는 **모든** 더 작은 반지름에서의 감소가 필요해서, 그 사이를 이어주는 단계예요.
+
+> [!lem] Lemma (power decay)
+> $n$에만 의존하는 $C_1>0$과 $\alpha\in(0,1)$이 있어서, $\Omega$에서 harmonic인 모든 $u$, $B_R(x_0)\subset\Omega$인 모든 공, 모든 $0<r\le R$에 대해
+> $$\operatorname{osc}_{B_r(x_0)}u\ \le\ C_1\Big(\frac rR\Big)^\alpha\operatorname{osc}_{B_R(x_0)}u$$
+> 가 성립해요.
+
+> [!proof]- Proof
+> $\gamma$를 키워도 ③은 성립하니까 $\gamma\in[3/4,1)$로 두고 $\alpha:=\log_2(1/\gamma)\in(0,1)$로 정해요. 그러면 $\gamma=2^{-\alpha}$예요.
+>
+> $k\ge0$에 대해 $\rho_k:=2^{-k}R/3$으로 두면 $B_{3\rho_k}(x_0)\subset B_R(x_0)\subset\Omega$이고 $2\rho_k=\rho_{k-1}$이에요. 그래서 $k\ge1$이면 ③에 의해 $\operatorname{osc}_{B_{\rho_k}}u\le\gamma\operatorname{osc}_{B_{\rho_{k-1}}}u$이고, 귀납적으로
+> $$\operatorname{osc}_{B_{\rho_k}}u\le\gamma^k\operatorname{osc}_{B_{\rho_0}}u=\Big(\frac{\rho_k}{\rho_0}\Big)^\alpha\operatorname{osc}_{B_{\rho_0}}u$$
+> 예요.
+> - $r>\rho_0=R/3$이면: $\operatorname{osc}_{B_r}u\le\operatorname{osc}_{B_R}u\le3^\alpha(r/R)^\alpha\operatorname{osc}_{B_R}u$.
+> - $r\le\rho_0$이면: $\rho_{k+1}<r\le\rho_k$인 $k\ge0$을 잡아요. $\rho_k=2\rho_{k+1}<2r$이므로
+> $$\operatorname{osc}_{B_r}u\le\operatorname{osc}_{B_{\rho_k}}u\le\Big(\frac{\rho_k}{\rho_0}\Big)^\alpha\operatorname{osc}_{B_{\rho_0}}u\le\Big(\frac{6r}{R}\Big)^\alpha\operatorname{osc}_{B_R}u .$$
+>
+> 따라서 $C_1=6^\alpha$로 성립해요. 핵심은 $\gamma^k=(2^{-k})^\alpha$라는 등식이에요. 반지름을 $k$번 반으로 줄이는 데 드는 $\gamma^k$가 반지름 비율의 거듭제곱이 되거든요. $\blacksquare$
+
+**상수가 $u$에 의존하면 안 되는 이유.** Harnack 상수 $C=C(n)$은 $u$, $x_0$, $R$보다 먼저 정해져요. Evans의 Theorem 11 (p.32)을 고정된 쌍 $V=B_1(0)\subset\subset U=B_2(0)$에 쓰면 이 두 집합에만, 즉 $n$에만 의존하는 상수가 나와요. 변수 변환 $v(z)=u(x_0+\rho z)$는 $B_{2\rho}(x_0)$의 nonnegative harmonic function 전체를 $B_2(0)$의 것 전체로 일대일로 보내고 $\sup$과 $\inf$를 보존하니까, 같은 상수가 모든 쌍 $B_\rho(x_0)\subset B_{2\rho}(x_0)$에서 통해요. 그래서 $\gamma$, $\alpha$, $C_1$이 모두 $n$에만 의존하고, 이게 ⑤가 수열 전체에 대해 성립하는 이유예요.
+
+**④ Hölder continuity.** ③′과 아래 lemma에 의해 $\alpha\in(0,1)$이 있어서
 $$[u]_{C^\alpha(B_R)}:=\sup_{\substack{x,y\in B_R\\ x\ne y}}\frac{|u(x)-u(y)|}{|x-y|^\alpha}\ \le\ C\,\lVert u\rVert_{L^\infty(B_{3R})}$$
 가 돼요.
 
-> [!lem] Lemma ($C^0$-harmonic $\Rightarrow$ harmonic)
-> $u\in C(\Omega)$가 모든 공에서 mean value property를 가지면, $u$는 $\Omega$에서 harmonic이고 실은 $C^\infty$예요.
+> [!lem] Lemma (power decay implies Hölder continuity)
+> $u$가 open set $U$에서 locally bounded이고, $B_R(x)\subset U$인 모든 공과 $0<r\le R$에 대해 $\operatorname{osc}_{B_r(x)}u\le C_1(r/R)^\alpha\operatorname{osc}_{B_R(x)}u$인 $C_1>0$, $\alpha\in(0,1)$이 있다고 해요. 그러면 $u\in C^{0,\alpha}_{\mathrm{loc}}(U)$예요.
 
 > [!proof]- Proof
-> $\overline{B_{2R}(x)}\subset\Omega$인 $x\in\Omega$를 잡고, $h$를 $B_R(x)$에서 $u$의 Poisson integral로 둬요.
-> $$\Delta h=0\ \text{ in }B_R(x),\qquad h=u\ \text{ on }\partial B_R(x),\qquad h(y)=\int_{\partial B_R(x)}P(y,z)\,u(z)\,dS(z) .$$
-> **Comparison principle:** $u,v\in C(\overline B)$가 공 $B$에서 둘 다 mean value property를 갖고 $\partial B$에서 $u\le v$이면, $B$에서 $u\le v$예요 (mean value property를 갖는 $u-v$에 maximum principle을 적용). 특히 주어진 경계값을 갖는 그런 해는 많아야 하나예요. $u$와 $h$는 둘 다 mean value property를 갖고 $\partial B_R(x)$에서 같으므로 $B_R(x)$에서 $u\equiv h$이고, 따라서 $x$ 근처에서 $u\in C^2$, $\Delta u=0$이에요. $\blacksquare$
+> 컴팩트 $K\subset U$를 고정하고 $d:=\operatorname{dist}(K,\partial U)$ ($U=\mathbb R^n$이면 $1$), $R:=d/2$, $K':=\{z:\operatorname{dist}(z,K)\le d/2\}$, $M:=\sup_{K'}|u|<\infty$로 둬요. $x\in K$이면 $B_R(x)\subset K'$이라 $\operatorname{osc}_{B_R(x)}u\le2M$이에요. $x,y\in K$, $\rho:=|x-y|>0$이라고 해요.
+> - $\rho<R/2$이면: $r:=2\rho\le R$로 두면 $x,y\in B_r(x)$이므로 $|u(x)-u(y)|\le\operatorname{osc}_{B_r(x)}u\le C_1(2\rho/R)^\alpha\,2M$.
+> - $\rho\ge R/2$이면: $|u(x)-u(y)|\le2M\le2M(2\rho/R)^\alpha$.
 >
-> Gilbarg–Trudinger의 Theorem 2.7 (p.21) 증명이에요. Evans는 smoothness를 다르게 보여요 (Theorem 6, p.28). Mean value property에 의해 $u=\eta_\varepsilon\ast u$이므로 $u$는 $C^\infty$예요.
+> 따라서 $[u]_{C^{0,\alpha}(K)}\le2^{1+\alpha}\max(C_1,1)\,M\,R^{-\alpha}$예요. 아이디어는 두 가지예요. 공의 중심을 $x$로 잡아 두 점을 모두 담고, $R$을 $K$ 전체에서 하나로 고정해 어느 중심에서든 가정을 쓸 수 있게 하는 거예요. $\blacksquare$
 
 **⑤ Compactness.** $\{u_n\}$이 $\Omega$에서 harmonic이고 모든 $n$에 대해 $\lVert u_n\rVert_{L^\infty(\Omega)}\le C$라고 해요. 그러면 어떤 subsequence가 $\Omega$에서 **locally uniformly** 수렴하고, 극한은 $C^0$-harmonic, 따라서 harmonic이에요. Gilbarg–Trudinger의 Theorem 2.11 (p.23)이에요. 그 책은 Theorem 2.10의 interior derivative estimate에서 이걸 끌어내지만, 여기서는 Hölder bound ④에서 나와요.
 
@@ -172,28 +217,36 @@ $$[u]_{C^\alpha(B_R)}:=\sup_{\substack{x,y\in B_R\\ x\ne y}}\frac{|u(x)-u(y)|}{|
 > $$\lVert u_n\rVert_{C^\alpha(\overline{\Omega'})}=\lVert u_n\rVert_{L^\infty(\Omega')}+[u_n]_{C^\alpha(\Omega')}\le\tilde C< \infty$$
 > 예요. 그래서 $\{u_n\}$은 $\overline{\Omega'}$에서 uniformly bounded이고 equicontinuous이니, Arzelà–Ascoli에 의해 어떤 subsequence가 거기서 uniformly 수렴해요. $\Omega$의 exhaustion에 대해 diagonal argument를 쓰면 locally uniform convergence $u_{n_j}\to u$를 얻어요. Uniform convergence는 평균으로 넘어가므로
 > $$u_{n_j}(x)=\frac{1}{|B_R(x)|}\int_{B_R(x)}u_{n_j}\,dy\ \longrightarrow\ u(x)=\frac{1}{|B_R(x)|}\int_{B_R(x)}u\,dy$$
-> 이고, $u$는 $C^0$-harmonic이에요. 위의 lemma에 의해 harmonic이에요. $\blacksquare$
+> 이고, $u$는 $C^0$-harmonic이에요. §3A의 lemma에 의해 harmonic이에요. $\blacksquare$
 
-### Harnack ⇒ Hölder ⇒ compactness
+#### Harnack ⇒ Hölder ⇒ compactness
 
 ②–⑤의 사슬은 De Giorgi–Nash–Moser 이론의 원형이에요. Oscillation이 $B_{2R}$에서 $B_R$로 갈 때마다 일정한 비율 $\gamma$로 줄어드니, 반지름을 $k$번 반으로 줄이면 $\gamma^k$만큼 줄어들어요. 이게 바로 $\alpha=\log_2(1/\gamma)$인 Hölder continuity예요. 여기에 equicontinuity와 Arzelà–Ascoli를 더하면 compactness가 나와요. 쓰는 건 값에 대한 명제인 Harnack's inequality뿐이고, 도함수 bound는 한 번도 쓰지 않아요. 그래서 계수가 bounded measurable이기만 해서 derivative estimate를 쓸 수 없는 operator에도 같은 사슬이 통해요. 그 설정에서는 Caffarelli–Cabré의 Proposition 4.10–4.11 (p.38)이 이것이에요. 4.10(1)의 증명이 ②자리에 Krylov–Safonov Harnack inequality를 넣은 ③의 계산이에요. Han–Lin은 그 결과인 Hölder estimate를 Corollary 5.11 (p.105)로 적어요.
 
 ---
 
-## 5. Perron function은 harmonic이다
+---
 
-$\Omega$는 bounded, $g\in C(\partial\Omega)$라고 해요.
-$$\mathcal A:=\big\{v\in C(\overline\Omega):\ v\ \text{is }C^0\text{-subharmonic in }\Omega,\ v\le g\text{ on }\partial\Omega\big\},\qquad u(x):=\sup_{v\in\mathcal A}v(x).$$
+## 4. Theorem A: Perron function은 harmonic이다
+
+§0의 Perron class $\mathcal A$와 Perron function $u=\sup_{v\in\mathcal A}v$를 다시 써요.
 
 - **$\mathcal A\neq\emptyset$.** $\lVert g\rVert_\infty\le C$이고 $\Omega\subset B_{R_0}$이면, $M\ge R_0^2+C$인 $\underline u=|x|^2-M$은 $\Delta\underline u=2n\ge0$이고 $\partial\Omega$에서 $\underline u\le-C\le g$예요. (상수함수 $\min g$도 $\mathcal A$에 들어가요.)
 - **$u$는 유한하다** (Gilbarg–Trudinger, p.24). Subharmonic function의 maximum principle에 의해 모든 $v\in\mathcal A$는 $\Omega$에서 $v\le\max_{\partial\Omega}g$예요. 따라서 $\min g\le u\le\max g$예요.
 
-§3의 supremum lemma에 의해 $u$는 sub-mean value inequality를 만족하지만, 아래 증명에서는 이 사실이 필요 없어요.
+§2의 supremum lemma에 의해 $u$는 sub-mean value inequality를 만족하지만, 아래 증명에서는 이 사실이 필요 없어요.
 
-**Step 1 — 주장: $u$는 $C^0$-harmonic**이고, 따라서 §4의 lemma "$C^0$-harmonic $\Rightarrow$ harmonic"에 의해 harmonic이에요.
+> [!thm] Theorem A (the Perron function is harmonic)
+> $u$는 $\Omega$에서 harmonic이에요.
+
+**증명.** Harmonic은 국소적인 성질이니, 모든 $x_0\in\Omega$ 주변의 공에서 $u$가 어떤 harmonic function과 같다는 걸 보이면 돼요. Harmonic lifting (§3A)으로 $\mathcal A$ 안에서 위로 올라가고, compactness ⑤ (§3B)로 극한을 잡아요.
 
 > [!def] Harmonic lifting
 > $v\in\mathcal A$와 $\overline B\subset\Omega$인 공 $B$에 대해, $B$에서는 $V$를 $v|_{\partial B}$의 Poisson integral로, $\Omega\setminus B$에서는 $V:=v$로 둬요. 그러면 $V$는 $B$에서 harmonic이고, $V\ge v$이며 ($B$에서의 comparison), $V\in\mathcal A$예요. Subharmonic function의 lifting은 다시 subharmonic이거든요 (Gilbarg–Trudinger, §2.8 성질 (ii), p.24; Han–Lin, Lemma 6.3, p.126).
+
+![1차원에서의 harmonic lifting](/images/perron/lifting.svg)
+
+*1차원에서는 harmonic이 affine, $C^0$-subharmonic이 convex라서, lifting은 $B$ 위의 $v$를 현(chord)으로 바꾸는 거예요. $V\ge v$이고 $V$도 여전히 convex예요. 고차원에서는 현 대신 Poisson integral이 들어가요.*
 
 **아이디어.** $x_0\in\Omega$와 $\overline{B_{2R}(x_0)}\subset\Omega$인 $R>0$를 고정하고, $v_k(x_0)\to u(x_0)$인 $v_k\in\mathcal A$를 골라요. $v_k$를 $\max(v_k,\min g)$로 바꿔도 여전히 $\mathcal A$에 들어가니, $v_k\ge\min g$라고 가정할 수 있어요. $V_k$를 $B_{2R}(x_0)$에서 $v_k$의 harmonic lifting이라고 하면
 $$\Delta V_k=0\ \text{ in }B_{2R}(x_0),\qquad V_k=v_k\ \text{ on }\partial B_{2R}(x_0),\qquad V_k\ge v_k$$
@@ -220,54 +273,24 @@ Gilbarg–Trudinger의 Theorem 2.12 (pp.24–25), Han–Lin의 Lemma 6.4 (pp.127
 Comparison에 의해 모든 subsolution은 $\partial\Omega$에서 $w\ge g$인 어떤 harmonic $w$보다도 아래에 있어요. 그러니 supremum은 그런 $w$ 전부의 아래에 머물 수 있는 가장 큰 후보예요. 증명은 이것이 harmonic임을 **국소적으로 개선하는(local improvement)** 논증으로 보여요. Harmonic이 아니라면 harmonic lifting으로 더 큰 subsolution을 만들 수 있다는 거예요. 큰 틀에서 viscosity solution과 obstacle problem에서도 같은 메커니즘이 돌아가요.
 
 > [!note] 아직 보이지 않은 것: 경계값
-> Step 1은 $u$가 $\Omega$에서 harmonic이라는 것만 보여요. $x\to x_0\in\partial\Omega$일 때 $u(x)\to g(x_0)$인지는 경계점에 따라 달라요: §§7–9.
+> Theorem A는 $u$가 $\Omega$에서 harmonic이라는 것만 보여요. $x\to x_0\in\partial\Omega$일 때 $u(x)\to g(x_0)$인지는 경계점에 따라 달라요: §§5–7.
 
 ---
 
-## 6. Perron's method와 viscosity solution
-
-볼록한 곡선에 포물선이 위에서 한 점으로 닿는 그림을 떠올려 보세요. "weak한 의미에서 $u''\ge0$"이라는 거예요. $u$를 미분하는 대신, $u$에 닿는 매끄러운 함수로 $u$를 시험해요.
-
-> [!def] $\Delta u=0$의 viscosity sub-/supersolution
-> 1. $u\in\mathrm{USC}(\Omega)$가 **viscosity subsolution**이라는 것은, 모든 $x_0\in\Omega$와
-> $$u(x)-\varphi(x)\ \le\ u(x_0)-\varphi(x_0)=0\quad\text{near }x_0$$
-> 인 (즉 $\varphi$가 $x_0$에서 $u$에 위에서 닿는) 모든 $\varphi\in C^2$에 대해 $\Delta\varphi(x_0)\ge0$인 것이에요.
-> 2. $u\in\mathrm{LSC}(\Omega)$가 **viscosity supersolution**이라는 것은, 모든 $x_0$와 $x_0$에서 $u$에 아래에서 닿는 모든 $\varphi\in C^2$에 대해 $\Delta\varphi(x_0)\le0$인 것이에요. $-u$가 viscosity subsolution인 것과 같아요.
-> 3. $u\in C(\Omega)$가 viscosity subsolution이면서 **동시에** viscosity supersolution이면 **viscosity solution**이에요.
-
-**왜 이게 맞는 개념인가.** $u\in C^2$이고 $\varphi$가 $x_0$에서 $u$에 위에서 닿으면, $\varphi-u$는 $x_0$에서 local minimum을 가지므로 $\Delta\varphi(x_0)\ge\Delta u(x_0)$예요. 따라서 classical subharmonic function은 모두 viscosity subsolution이에요. 이 정의는 도함수를 $\varphi$로 옮겨요. $H^1$ weak formulation이 도함수를 test function으로 옮기는 것과 같은데, 부분적분 대신 점별 부등식을 통해서 옮긴다는 점이 달라요. 연속인 $u$와 Laplacian에 대해서는 viscosity subsolution이 정확히 §3의 $C^0$-subharmonic function이에요. Gilbarg–Trudinger의 Epilogue (p.507)도 viscosity sub-/supersolution을 이렇게 정의하되 $x_0$ 근처가 아니라 전역적으로 닿게 하고, linear equation에 대해서는 이 개념이 그 책의 comparison 정의(§2.8, §6.3)와 일치한다고 적어요. 그래서 $\Delta u=0$의 연속인 viscosity solution은 $C^0$-harmonic이고, 따라서 classical하게 harmonic이에요 (§4; Gilbarg–Trudinger, Theorem 2.7). Han–Lin (Definition 5.1, p.100)과 Caffarelli–Cabré (Definition 2.3, p.12)도 같은 "닿는" 정의를 쓰지만, **연속인** $u$에 대해서만이에요. Caffarelli–Cabré는 (p.11) 두 조건을 모두 만족하는 연속함수는 $\Delta$에 대해 harmonic이라고 덧붙이고, 증명은 독자에게 남겨요. 위의 semicontinuous 버전은 Crandall–Ishii–Lions의 *User's guide*의 설정이에요.
-
-> [!lem] Lemma (suprema of viscosity subsolutions)
-> $u_\alpha$ ($\alpha\in I$)가 viscosity subsolution이고 $u:=\sup_\alpha u_\alpha$가 locally bounded above라고 해요. 그러면 그 **upper semicontinuous envelope**
-> $$u^{\ast}(x)=\limsup_{y\to x}u(y)$$
-> 는 viscosity subsolution이에요 (Crandall–Ishii–Lions, *User's guide*, §4 참고). 유한 개의 $u_\alpha$라면 envelope이 필요 없고 $u$ 자체가 viscosity subsolution이에요. 연속인 subsolution 두 개에 대해서는 Caffarelli–Cabré, Proposition 2.7 (p.14)이에요.
-
-Envelope을 뺄 수는 없어요. $u$ 자체는 upper semicontinuous가 아닐 수 있거든요. §3의 family $\max(-1,\varepsilon\log|x|)$는 viscosity subsolution들로 이루어져 있는데, 그 supremum은 $0$에서 upper semicontinuous가 아니고 $u^{\ast}\equiv0$이에요.
-
-Supremum에 대한 이런 안정성 덕분에 Perron's method가 fully nonlinear equation의 viscosity solution으로 옮겨 가요. Comparison principle을 이용해 이것을 보인 사람이 Ishii예요 (Gilbarg–Trudinger, Epilogue, p.507; Caffarelli–Cabré, Notes to Chapter 5, p.49).
-
-### Weak solution의 세 가지 개념
-
-| 개념 | 시험 대상 | 무엇에 대해 극한으로 넘어가나 |
-|---|---|---|
-| $H^1$-weak | 부분적분한 뒤의 $v\in H^1_0$ | weak convergence, energy bound |
-| comparison / Perron | 공 위의 harmonic function | supremum, locally uniform limit |
-| viscosity | 한 점에서 닿는 $C^2$ 함수 | supremum과 infimum (envelope 통해), uniform limit |
-
-Laplacian에 대해서는 셋 다 내부에서 classical harmonic function을 줘요. 차이는 극한에서 무엇이 살아남느냐예요. 부분적분에는 divergence 구조가 필요하지만, "닿기"에는 아무것도 필요 없어요. 그래서 fully nonlinear equation에는 viscosity solution이 자연스러운 개념이고, Perron's method가 그쪽으로 옮겨 가는 거예요.
-
----
-
-## 7. 경계값: barrier와 regular point
+## 5. Theorem B: regular point에서의 경계값
 
 **경계의 질문.** $x\in\Omega$가 $x_0\in\partial\Omega$로 갈 때 $u(x)\to g(x_0)$일까요?
 
 **아이디어.** $x_0$ 근처에서 $u$를, $x_0$에서 둘 다 경계값을 지나는 supersolution $W^+$와 subsolution $W^-$ 사이에 가둬요. $g(x_0)=0$으로 정규화하면
 $$
 \tag{$\ast\ast$}
-\text{if }W^\pm\text{ are super-/subharmonic in }\Omega,\quad W^-\le u\le W^+,\quad W^\pm(x_0)=0,\quad\text{then }u(x)\to0\text{ as }x\to x_0 .
+\begin{gathered}\text{if }W^\pm\text{ are super-/subharmonic in }\Omega,\quad W^-\le u\le W^+,\quad W^\pm(x_0)=0,\\ \text{then }u(x)\to0\text{ as }x\to x_0 .\end{gathered}
 $$
-조이는 일은 $x_0$에서 $W^\pm$의 연속성이 해요. 아래 정의는 $u$나 $g$를 언급하지 않아요. 그런 $W^\pm$를 만들어 주는 것은 그다음 lemma예요.
+조이는 일은 $x_0$에서 $W^\pm$의 연속성이 해요. 아래 정의는 $u$나 $g$를 언급하지 않아요. 그런 $W^\pm$를 만들어 주는 것은 그다음의 Theorem B예요.
+
+![두 barrier 사이에 갇힌 u](/images/perron/squeeze.svg)
+
+*$x_0$에서 $\Omega$ 안쪽으로 들어가는 1차원 단면이에요. $u$가 $x_0$에서 둘 다 $0$인 $W^-$와 $W^+$ 사이에 갇혀 있으니 $u(x)\to0$이에요.*
 
 > [!def] Barrier, regular point
 > $x_0\in\partial\Omega$에서의 **barrier**는 $\Omega$에서 superharmonic이고
@@ -281,7 +304,7 @@ $$
 >
 > 부호 조건은 $\Omega$ 안에서만이 아니라 closure $\overline\Omega\setminus\{x_0\}$ 위에서 필요하고, $W^\pm$는 $\overline\Omega$ 전체에서 연속이어야 해요. 증명에서 $x_0$를 피하는 compact set 위에서 $\pm W^\pm$의 최솟값을 잡는데, 그게 양수여야 하거든요.
 
-> [!lem] Lemma (a barrier gives the boundary value) — Gilbarg–Trudinger, Lemma 2.13 (pp.25–26); 아이디어 $(\ast\ast)$를 엄밀하게
+> [!thm] Theorem B (a barrier gives the boundary value) — Gilbarg–Trudinger, Lemma 2.13 (pp.25–26); 아이디어 $(\ast\ast)$를 엄밀하게
 > $x_0$에서 barrier $w$가 존재하면, Perron function은 $x\to x_0$일 때 $u(x)\to g(x_0)$를 만족해요. 같은 말로, $x_0$가 regular point이면 $\displaystyle\lim_{\Omega\ni x\to x_0}u(x)=g(x_0)$예요.
 
 > [!proof]- Proof
@@ -291,7 +314,7 @@ $$
 > $$|u(x)-g(x_0)|\le\varepsilon+Kw(x)\ \longrightarrow\ \varepsilon\qquad(x\to x_0)$$
 > 이고 $\varepsilon$은 임의예요. 정규화 $g(x_0)=0$을 $\varepsilon$만큼의 여유로 바꾼 $(\ast\ast)$예요. (Gilbarg–Trudinger의 증명이고, 그 책의 $k$가 우리의 $K$예요. Han–Lin의 Lemma 6.5 증명도 $\varphi(x_0)\mp\varepsilon\pm Kw_{x_0}$로 똑같아요.) $\blacksquare$
 
-### 같은 lemma를 ε–δ 논증으로
+### Theorem B를 ε–δ 논증으로
 
 같은 증명을 두 단계로 나눠 볼게요. 먼저 $x_0$ 근처에서의 양쪽 bound (Q), 그다음 조이기예요. $W^\pm$를 두 함수 형태의 것으로 두고, $\varepsilon>0$에 대해
 $$|g(x)-g(x_0)|< \varepsilon\qquad\text{for }x\in\partial\Omega,\ |x-x_0|\le\delta$$
@@ -304,7 +327,7 @@ g(x_0)-\varepsilon+C_2W^-\ \le\ u\ \le\ g(x_0)+\varepsilon+C_1W^+\qquad\text{in 
 $$
 가 성립해요.
 
-**(Q)에서 lemma로.** $W^\pm$는 $x_0$에서 연속이고 $W^\pm(x_0)=0$이므로, $0< \tilde\delta< \delta$가 있어서
+**(Q)에서 Theorem B로.** $W^\pm$는 $x_0$에서 연속이고 $W^\pm(x_0)=0$이므로, $0< \tilde\delta< \delta$가 있어서
 $$|W^\pm(x)|=|W^\pm(x)-W^\pm(x_0)|< \frac{\varepsilon}{\max(C_1,C_2)}\qquad\text{for }x\in B_{\tilde\delta}(x_0)\cap\overline\Omega$$
 예요. 그러면 (Q)에 의해 $x\in B_{\tilde\delta}(x_0)\cap\Omega$에서 $|u(x)-g(x_0)|\le2\varepsilon$이고, $\varepsilon$은 임의였어요. $C_1,C_2$는 $\varepsilon$에 의존해도 괜찮아요. $\tilde\delta$를 그 뒤에 고르니까요.
 
@@ -354,7 +377,7 @@ $$g(x_0)-\varepsilon+C_2W^-\le u\qquad\text{in all of }\Omega$$
 
 ---
 
-## 8. 충분조건: exterior sphere와 exterior cone
+## 6. 어떤 점이 regular인가: exterior sphere와 exterior cone
 
 > [!def] Exterior sphere condition
 > 1. 모든 $x_0\in\partial\Omega$에 대해 $\rho>0$와 $y_0\in\Omega^c$가 있어서
@@ -373,6 +396,10 @@ $$g(x_0)-\varepsilon+C_2W^-\le u\qquad\text{in all of }\Omega$$
 > 로 두면, $y_0\notin\overline\Omega$이므로 $w$는 $\Omega$에서 harmonic이고, $w(x_0)=0$, $\overline\Omega\setminus\{x_0\}$에서 $w>0$이에요. 따라서 $w$는 barrier이고, $W^-=-w$가 그 subharmonic 짝이에요. Gilbarg–Trudinger의 식 (2.34) (p.27)예요. $\blacksquare$
 >
 > 이 barrier는 fundamental solution을 "자르고 뒤집은" 거예요. $|x-y_0|^{2-n}$을 높이 $R^{2-n}$에서 자르고 부호를 뒤집었어요. $n=2$에서는 거듭제곱 공식이 퇴화해서 $\log$를 써요.
+
+![Exterior ball에서 만든 barrier](/images/perron/exterior-sphere.svg)
+
+*Barrier $w$는 $|x-y_0|$에만 의존해요. $\Omega$ 안의 level set은 $y_0$ 중심의 구면 조각이고, 닿는 점 $x_0$에서만 $w=0$, $\overline\Omega$의 나머지에서는 $w>0$이에요.*
 
 > [!def] Exterior cone condition
 > 단위벡터 $e$와 $\theta\in(0,\pi/2)$에 대해
@@ -399,16 +426,59 @@ Exterior ball은 $x_0$에서 $0$이고 $\overline\Omega$의 나머지에서 양�
 
 ---
 
-## 9. Solvability theorem
+## 7. Main theorem의 조립
 
-> [!thm] Theorem (solvability of the Dirichlet problem)
-> $\Omega$가 bounded라고 해요. $\partial\Omega$의 모든 점이 regular이면 — 특히 $\Omega$가 exterior sphere condition을 만족하면, 예를 들어 $\partial\Omega\in C^2$이면 — 모든 $g\in C(\partial\Omega)$에 대해 Perron function이 $(\ast)$를 푸는 유일한 $u\in C^2(\Omega)\cap C(\overline\Omega)$예요. 유일성은 maximum principle에서 나와요.
+> [!thm] Main theorem (solvability of the Dirichlet problem)
+> $\Omega$가 bounded라고 해요. $\partial\Omega$의 모든 점이 regular이면 — 특히 $\Omega$가 exterior sphere condition을 만족하면, 예를 들어 $\partial\Omega\in C^2$이면 — 모든 $g\in C(\partial\Omega)$에 대해 Perron function이 $(\ast)$를 푸는 유일한 $u\in C^2(\Omega)\cap C(\overline\Omega)$예요.
 >
-> 역으로, 모든 연속인 $g$에 대해 $(\ast)$가 풀리면 모든 경계점이 regular예요. 경계값 $g(x)=|x-x_0|$에 대한 해 자체가 $x_0$에서의 barrier가 되거든요. Strong maximum principle에 의해 $\Omega$에서 양수예요 (Gilbarg–Trudinger, Theorem 2.14, p.26).
+> 역으로, 모든 연속인 $g$에 대해 $(\ast)$가 풀리면 모든 경계점이 regular예요.
+
+> [!proof]- Proof
+> **존재.** Theorem A (§4)에 의해 $u$는 $\Omega$에서 harmonic이에요. Theorem B (§5)에 의해 모든 regular $x_0\in\partial\Omega$에서 $x\to x_0$일 때 $u(x)\to g(x_0)$예요. 모든 경계점이 regular이면 $\partial\Omega$에서 $u:=g$로 두면 $u\in C(\overline\Omega)$가 $(\ast)$를 풀어요. Exterior sphere condition이 있으면 §6의 lemma에 의해 모든 경계점이 regular예요.
+>
+> **유일성.** 두 해의 차는 $\Omega$에서 harmonic, $\overline\Omega$에서 연속, $\partial\Omega$에서 $0$이므로 maximum principle에 의해 $0$이에요.
+>
+> **역.** $x_0\in\partial\Omega$를 고정하고 $w$를 $g(x)=|x-x_0|$에 대한 $(\ast)$의 해라고 해요. 그러면 $w$는 harmonic이고 $w(x_0)=0$이며, $\overline\Omega\setminus\{x_0\}$에서 $w>0$이에요. $\partial\Omega\setminus\{x_0\}$에서는 $g>0$이라서, $\Omega$에서는 $w\ge0$이고 $w\not\equiv0$이라 strong maximum principle에 의해서예요. 따라서 $w$는 $x_0$에서의 barrier예요 (Gilbarg–Trudinger, Theorem 2.14, p.26). $\blacksquare$
 
 ---
 
-## 10. Obstacle problem에서의 Perron's method
+## 8. 관련 주제
+
+둘 다 main theorem에는 필요 없어요. §8.1은 Perron's method가 fully nonlinear 설정에서도 살아남는 이유를, §8.2는 같은 "극단의 sub/supersolution" 아이디어를 obstacle problem에 쓰는 걸 보여줘요.
+
+### 8.1 Perron's method와 viscosity solution
+
+볼록한 곡선에 포물선이 위에서 한 점으로 닿는 그림을 떠올려 보세요. "weak한 의미에서 $u''\ge0$"이라는 거예요. $u$를 미분하는 대신, $u$에 닿는 매끄러운 함수로 $u$를 시험해요.
+
+> [!def] $\Delta u=0$의 viscosity sub-/supersolution
+> 1. $u\in\mathrm{USC}(\Omega)$가 **viscosity subsolution**이라는 것은, 모든 $x_0\in\Omega$와
+> $$u(x)-\varphi(x)\ \le\ u(x_0)-\varphi(x_0)=0\quad\text{near }x_0$$
+> 인 (즉 $\varphi$가 $x_0$에서 $u$에 위에서 닿는) 모든 $\varphi\in C^2$에 대해 $\Delta\varphi(x_0)\ge0$인 것이에요.
+> 2. $u\in\mathrm{LSC}(\Omega)$가 **viscosity supersolution**이라는 것은, 모든 $x_0$와 $x_0$에서 $u$에 아래에서 닿는 모든 $\varphi\in C^2$에 대해 $\Delta\varphi(x_0)\le0$인 것이에요. $-u$가 viscosity subsolution인 것과 같아요.
+> 3. $u\in C(\Omega)$가 viscosity subsolution이면서 **동시에** viscosity supersolution이면 **viscosity solution**이에요.
+
+**왜 이게 맞는 개념인가.** $u\in C^2$이고 $\varphi$가 $x_0$에서 $u$에 위에서 닿으면, $\varphi-u$는 $x_0$에서 local minimum을 가지므로 $\Delta\varphi(x_0)\ge\Delta u(x_0)$예요. 따라서 classical subharmonic function은 모두 viscosity subsolution이에요. 이 정의는 도함수를 $\varphi$로 옮겨요. $H^1$ weak formulation이 도함수를 test function으로 옮기는 것과 같은데, 부분적분 대신 점별 부등식을 통해서 옮긴다는 점이 달라요. 연속인 $u$와 Laplacian에 대해서는 viscosity subsolution이 정확히 §2의 $C^0$-subharmonic function이에요. Gilbarg–Trudinger의 Epilogue (p.507)도 viscosity sub-/supersolution을 이렇게 정의하되 $x_0$ 근처가 아니라 전역적으로 닿게 하고, linear equation에 대해서는 이 개념이 그 책의 comparison 정의(§2.8, §6.3)와 일치한다고 적어요. 그래서 $\Delta u=0$의 연속인 viscosity solution은 $C^0$-harmonic이고, 따라서 classical하게 harmonic이에요 (§3A; Gilbarg–Trudinger, Theorem 2.7). Han–Lin (Definition 5.1, p.100)과 Caffarelli–Cabré (Definition 2.3, p.12)도 같은 "닿는" 정의를 쓰지만, **연속인** $u$에 대해서만이에요. Caffarelli–Cabré는 (p.11) 두 조건을 모두 만족하는 연속함수는 $\Delta$에 대해 harmonic이라고 덧붙이고, 증명은 독자에게 남겨요. 위의 semicontinuous 버전은 Crandall–Ishii–Lions의 *User's guide*의 설정이에요.
+
+> [!lem] Lemma (suprema of viscosity subsolutions)
+> $u_\alpha$ ($\alpha\in I$)가 viscosity subsolution이고 $u:=\sup_\alpha u_\alpha$가 locally bounded above라고 해요. 그러면 그 **upper semicontinuous envelope**
+> $$u^{\ast}(x)=\limsup_{y\to x}u(y)$$
+> 는 viscosity subsolution이에요 (Crandall–Ishii–Lions, *User's guide*, §4 참고). 유한 개의 $u_\alpha$라면 envelope이 필요 없고 $u$ 자체가 viscosity subsolution이에요. 연속인 subsolution 두 개에 대해서는 Caffarelli–Cabré, Proposition 2.7 (p.14)이에요.
+
+Envelope을 뺄 수는 없어요. $u$ 자체는 upper semicontinuous가 아닐 수 있거든요. §2의 family $\max(-1,\varepsilon\log|x|)$는 viscosity subsolution들로 이루어져 있는데, 그 supremum은 $0$에서 upper semicontinuous가 아니고 $u^{\ast}\equiv0$이에요.
+
+Supremum에 대한 이런 안정성 덕분에 Perron's method가 fully nonlinear equation의 viscosity solution으로 옮겨 가요. Comparison principle을 이용해 이것을 보인 사람이 Ishii예요 (Gilbarg–Trudinger, Epilogue, p.507; Caffarelli–Cabré, Notes to Chapter 5, p.49).
+
+#### Weak solution의 세 가지 개념
+
+| 개념 | 시험 대상 | 무엇에 대해 극한으로 넘어가나 |
+|---|---|---|
+| $H^1$-weak | 부분적분한 뒤의 $v\in H^1_0$ | weak convergence, energy bound |
+| comparison / Perron | 공 위의 harmonic function | supremum, locally uniform limit |
+| viscosity | 한 점에서 닿는 $C^2$ 함수 | supremum과 infimum (envelope 통해), uniform limit |
+
+Laplacian에 대해서는 셋 다 내부에서 classical harmonic function을 줘요. 차이는 극한에서 무엇이 살아남느냐예요. 부분적분에는 divergence 구조가 필요하지만, "닿기"에는 아무것도 필요 없어요. 그래서 fully nonlinear equation에는 viscosity solution이 자연스러운 개념이고, Perron's method가 그쪽으로 옮겨 가는 거예요.
+
+### 8.2 Obstacle problem에서의 Perron's method
 
 Obstacle problem의 해 $u$ ($K=\{v\in H^1_0(\Omega):v\ge\varphi\}$ 위에서 energy $\frac12\int_\Omega|\nabla v|^2$를 최소화하는 것)를 $\varphi$ 위에 놓인 가장 작은 supersolution으로 쓸 수 있어요.
 $$
@@ -422,15 +492,15 @@ $$
 
 > [!q] Subharmonic function
 > 1. **Semicontinuity.** Sub-mean value inequality를 만족하는 upper semicontinuous function에 대해 maximum principle을 증명해 보세요. Lower semicontinuous이면 증명의 정확히 어디서 깨지나요?
-> 2. **Comparison $\iff$ mean value inequality.** 연속인 $u$에 대해 §3의 예의 양방향을 증명해 보세요.
+> 2. **Comparison $\iff$ mean value inequality.** 연속인 $u$에 대해 §2의 예의 양방향을 증명해 보세요.
 > 3. **Viscosity $\iff$ mean value inequality.** 연속인 $u$에 대해 sub-mean value inequality가 viscosity subsolution 성질을 함의함을 보이세요. 역은 더 어려워요.
 
 > [!q] Perron function
-> 1. **Step 1의 아래쪽 bound.** $v_k$를 $\max(v_k,\min g)$로 바꾸지 않으면 증명이 어디서 깨질까요?
+> 1. **Theorem A 증명의 아래쪽 bound.** $v_k$를 $\max(v_k,\min g)$로 바꾸지 않으면 증명이 어디서 깨질까요?
 > 2. **Harmonic lifting.** $C^0$-subharmonic $v$의 lifting $V$가 $\partial B$ 위의 점을 포함해 $\Omega$에서 $C^0$-subharmonic임을 증명해 보세요.
 
 > [!q] 경계값
-> 1. **경계값.** 어떤 경계점이 regular인가요? §8의 exterior sphere, exterior cone condition과 비교해 보세요.
+> 1. **경계값.** 어떤 경계점이 regular인가요? §6의 exterior sphere, exterior cone condition과 비교해 보세요.
 > 2. **Barrier lemma의 비대칭.** (Q)의 아래쪽 bound는 왜 $B_\delta(x_0)\cap\Omega$에서의 comparison으로 증명할 수 없을까요? $\partial\Omega\cap B_\delta(x_0)$ 위에서 $u$에 대해 무엇을 알아야 할까요?
 > 3. **Zaremba.** $B_1(0)\setminus\{0\}$에서 $|x|=1$일 때 $g=0$, $g(0)=1$이면 Perron function은 왜 $\equiv0$일까요? (Bounded harmonic function의 isolated singularity는 removable이에요.)
 > 4. **2차원.** $\mathbb R^2$에서는 왜 안으로 들어간 cusp가 irregular point를 만들지 않을까요? Slit의 끝점에서 barrier를 직접 적어 보세요.

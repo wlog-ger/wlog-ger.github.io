@@ -49,6 +49,8 @@
   {{- $gen := `^(Definition|Theorem|Proposition|Lemma|Corollary|Proof|Remark|Example|Exercise|Problem|Note|Question|Warning)` -}}
   {{- $title = replaceRE (printf `%s\s*\((.*)\)\s*$` $gen) "$2" $title -}}
   {{- $title = replaceRE (printf `%s\s*$` $gen) "" $title -}}
+  {{- /* "Theorem A (...)", "Lemma — ..." 처럼 일반명 뒤에 다른 말이 이어지면 제목 전체를 이름표로 */ -}}
+  {{- if findRE (printf `%s\s+\S` $gen) $title 1 }}{{ $label = $title }}{{ $title = "" }}{{ end -}}
   {{- if and (eq $kind "proof") (eq $title "Solution") }}{{ $label = cond (eq .Page.Params.lang "en") "Solution" "풀이" }}{{ $title = "" }}{{ end -}}
   {{- $head := printf `<span class="callout-label">%s</span>%s` $label (cond (ne $title "") (printf ` <span class="callout-title">%s</span>` $title) "") -}}
   {{- if .AlertSign -}}
