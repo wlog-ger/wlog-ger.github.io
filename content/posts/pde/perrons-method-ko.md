@@ -132,7 +132,7 @@ Gilbarg–Trudinger의 성질 (iii) (§2.8, p.24)이에요. 유한 개의 maximu
 
 **① 명시적인 domain.** $\Omega=B_R$이나 $\mathbb R^n_+$이면 Green's function을 알고 있어서
 $$u(x)=\int_{\partial\Omega}P(x,y)\,g(y)\,dS(y),\qquad P=-\partial_{\nu_y}G$$
-로 쓸 수 있어요 (Evans의 부호 규약 $-\Delta\Phi=\delta_0$). 공에서는 $P(x,y)=\dfrac{R^2-|x|^2}{n\alpha(n)R\,|x-y|^n}$인데, 이건 $x-y$만의 함수가 **아니에요** (Evans §2.2.4, pp.33–41).
+로 쓸 수 있어요 (Evans의 부호 규약 $-\Delta\Phi=\delta_0$). 공에서는 $P(x,y)=\dfrac{R^2-|x|^2}{n\alpha(n)R\,|x-y|^n}$인데, 이건 $x-y$만의 함수가 **아니에요** (Evans §2.2.4, pp.33–41). 자세한 내용은 [Green's function과 Poisson's formula](/posts/pde/greens-function-ko/) 글에 정리했어요.
 
 **② Harnack's inequality.** $u$가 $B_{2R}\subset\Omega$에서 harmonic이고 $u\ge0$이면
 $$\sup_{B_R}u\ \le\ C\,\inf_{B_R}u ,\qquad C=C(n).$$

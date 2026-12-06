@@ -50,7 +50,7 @@
   {{- $title = replaceRE (printf `%s\s*\((.*)\)\s*$` $gen) "$2" $title -}}
   {{- $title = replaceRE (printf `%s\s*$` $gen) "" $title -}}
   {{- if and (eq $kind "proof") (eq $title "Solution") }}{{ $label = cond (eq .Page.Params.lang "en") "Solution" "풀이" }}{{ $title = "" }}{{ end -}}
-  {{- $head := printf `<span class="callout-label">%s</span>%s` $label (cond (ne $title "") (printf ` <span class="callout-title">%s</span>` ($title | htmlEscape)) "") -}}
+  {{- $head := printf `<span class="callout-label">%s</span>%s` $label (cond (ne $title "") (printf ` <span class="callout-title">%s</span>` $title) "") -}}
   {{- if .AlertSign -}}
 <details class="callout callout-{{ $kind }}"{{ if eq .AlertSign "+" }} open{{ end }}>
   <summary class="callout-head">{{ $head | safeHTML }}</summary>

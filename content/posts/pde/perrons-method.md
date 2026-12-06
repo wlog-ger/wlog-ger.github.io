@@ -132,7 +132,7 @@ This is Gilbarg–Trudinger's property (iii) (§2.8, p.24). For finitely many fu
 
 **① Explicit domains.** For $\Omega=B_R$ or $\mathbb R^n_+$ the Green's function is known, and
 $$u(x)=\int_{\partial\Omega}P(x,y)\,g(y)\,dS(y),\qquad P=-\partial_{\nu_y}G$$
-(Evans's sign convention, $-\Delta\Phi=\delta_0$). For the ball, $P(x,y)=\dfrac{R^2-|x|^2}{n\alpha(n)R\,|x-y|^n}$, which is **not** a function of $x-y$ alone (Evans §2.2.4, pp.33–41).
+(Evans's sign convention, $-\Delta\Phi=\delta_0$). For the ball, $P(x,y)=\dfrac{R^2-|x|^2}{n\alpha(n)R\,|x-y|^n}$, which is **not** a function of $x-y$ alone (Evans §2.2.4, pp.33–41). Details: [Green's functions and Poisson's formula](/posts/pde/greens-function/).
 
 **② Harnack's inequality.** If $u$ is harmonic and $u\ge0$ in $B_{2R}\subset\Omega$, then
 $$\sup_{B_R}u\ \le\ C\,\inf_{B_R}u ,\qquad C=C(n).$$
