@@ -3,10 +3,13 @@
 <head>
   {{ partial "head.html" . }}
 </head>
-<body>
+<body id="top">
   <header class="site-header">
     <div class="wrap">
-      <a class="site-title" href="{{ "/" | relURL }}"><span>{{ site.Title }}</span></a>
+      <a class="site-title" href="{{ "/" | relURL }}">
+        <img class="site-logo" src="{{ "favicon.svg" | relURL }}" alt="" width="40" height="40">
+        <span>{{ site.Title }}</span>
+      </a>
       <nav>
         {{ $current := . }}
         {{ range site.Menus.main }}
@@ -23,7 +26,10 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">© {{ now.Year }} {{ site.Params.author }} · {{ site.Params.description }}</div>
+    <div class="wrap">
+      <span class="footer-moon" aria-hidden="true">☾</span>
+      © {{ now.Year }} {{ site.Params.author }}{{ with site.Params.description }} · {{ . }}{{ end }}
+    </div>
   </footer>
 
   {{ partial "math.html" . }}

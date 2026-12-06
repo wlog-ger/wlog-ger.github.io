@@ -1,22 +1,36 @@
 {{ define "main" }}
+  {{ $isPost := eq .Section "posts" }}
   <article class="post">
-    {{ if eq .Section "posts" }}
-      <div class="post-date">{{ .Date.Format "2006년 1월 2일" }}</div>
+    {{ if $isPost }}
+      <div class="post-date">{{ .Date.Format "2006년 1월 2일" }} <span class="reading">· 읽는 데 {{ .ReadingTime }}분</span></div>
     {{ end }}
     <h1 class="page-title">{{ .Title }}</h1>
-    {{ if eq .Section "posts" }}
+    {{ if $isPost }}
+      {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
       {{ with .Params.tags }}
         <div class="tags">{{ range . }}<a class="tag" href="{{ "tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}</div>
       {{ end }}
     {{ end }}
+
+    {{ if and .Params.toc (ne .TableOfContents "<nav id=\"TableOfContents\"></nav>") }}
+      <aside class="toc">
+        <div class="toc-label">목차</div>
+        {{ .TableOfContents }}
+      </aside>
+    {{ end }}
+
     <div class="content">
       {{ .Content }}
     </div>
-    {{ if and (eq .Section "posts") (or .PrevInSection .NextInSection) }}
-      <nav class="post-nav">
-        {{ with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
-        {{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
-      </nav>
+
+    {{ if $isPost }}
+      <div class="post-end"><a href="#top">↑ 맨 위로</a></div>
+      {{ if or .PrevInSection .NextInSection }}
+        <nav class="post-nav">
+          {{ with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}"><small>이전 글</small>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+          {{ with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}"><small>다음 글</small>{{ .Title }}</a>{{ end }}
+        </nav>
+      {{ end }}
     {{ end }}
   </article>
 {{ end }}

@@ -26,3 +26,27 @@ $$
 - 목록 둘
 
 **굵게**, *기울임*, [링크](https://example.org).
+
+## 수학 상자
+
+Obsidian의 callout 문법을 그대로 쓰면 이렇게 보여요.
+
+> [!definition] Dispersive equation
+> 해의 서로 다른 진동수 성분이 서로 다른 속도로 퍼져 나가는 evolution equation을 말합니다.
+
+> [!theorem] Dispersive estimate
+> 모든 $t \neq 0$에 대해 다음이 성립합니다.
+> $$\|e^{it\Delta} f\|_{L^\infty} \lesssim |t|^{-d/2} \|f\|_{L^1}$$
+
+> [!proof]- 증명 보기
+> Fundamental solution을 직접 계산하면 됩니다.
+
+> [!example]
+> $d = 1$이면 decay rate는 $|t|^{-1/2}$입니다.
+
+> [!remark]
+> `-`를 붙이면 처음에 접힌 상자, `+`를 붙이면 펼쳐진 상자가 돼요.
+
+각주도 쓸 수 있어요.[^1]
+
+[^1]: 이렇게 글 맨 아래에 모여요.

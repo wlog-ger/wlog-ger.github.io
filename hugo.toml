@@ -2,11 +2,12 @@
 baseURL = "https://example.org/"   # GitHub Actions가 배포할 때 자동으로 덮어씁니다
 locale = "ko-KR"
 defaultContentLanguage = "ko"
+hasCJKLanguage = true   # 한국어 글자 수로 읽는 시간·요약 계산
 title = "몽상가 블로그"
 enableEmoji = false
 
 [params]
-  description = "수학을 기사로 읽습니다"
+  description = ""
   author = "wlog-ger"
 
 [pagination]
@@ -35,3 +36,8 @@ enableEmoji = false
 
 [taxonomies]
   tag = "tags"
+
+# 글 머리말에 toc: true 를 넣으면 목차가 나옵니다
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3

@@ -1,0 +1,43 @@
+{{- /*
+  Obsidian callout(> [!theorem] 제목)을 수학 노트 스타일 상자로 바꿉니다.
+  > [!proof]- 처럼 +/- 를 붙이면 접었다 펼 수 있어요(-: 처음에 접힘, +: 처음에 펼침).
+*/ -}}
+{{- if eq .Type "alert" -}}
+  {{- $labels := dict
+      "definition" "정의" "def" "정의"
+      "theorem" "정리" "thm" "정리"
+      "lemma" "보조정리"
+      "proposition" "명제" "prop" "명제"
+      "corollary" "따름정리" "cor" "따름정리"
+      "proof" "증명"
+      "example" "예" "ex" "예"
+      "remark" "참고" "note" "참고" "info" "참고"
+      "question" "질문" "faq" "질문"
+      "tip" "팁" "hint" "팁"
+      "warning" "주의" "caution" "주의" "important" "중요"
+      "summary" "요약" "abstract" "요약" "tldr" "요약"
+      "quote" "인용" -}}
+  {{- $type := lower .AlertType -}}
+  {{- $label := index $labels $type | default (strings.FirstUpper $type) -}}
+  {{- $kind := "note" -}}
+  {{- if in (slice "definition" "def") $type }}{{ $kind = "def" }}{{ end -}}
+  {{- if in (slice "theorem" "thm" "lemma" "proposition" "prop" "corollary" "cor") $type }}{{ $kind = "thm" }}{{ end -}}
+  {{- if eq $type "proof" }}{{ $kind = "proof" }}{{ end -}}
+  {{- if in (slice "example" "ex") $type }}{{ $kind = "ex" }}{{ end -}}
+  {{- if in (slice "warning" "caution" "important") $type }}{{ $kind = "warn" }}{{ end -}}
+  {{- if in (slice "question" "faq") $type }}{{ $kind = "q" }}{{ end -}}
+  {{- $head := printf `<span class="callout-label">%s</span>%s` $label (cond (ne .AlertTitle "") (printf ` <span class="callout-title">%s</span>` .AlertTitle) "") -}}
+  {{- if .AlertSign -}}
+<details class="callout callout-{{ $kind }}"{{ if eq .AlertSign "+" }} open{{ end }}>
+  <summary class="callout-head">{{ $head | safeHTML }}</summary>
+  <div class="callout-body">{{ .Text }}</div>
+</details>
+  {{- else -}}
+<div class="callout callout-{{ $kind }}">
+  <div class="callout-head">{{ $head | safeHTML }}</div>
+  <div class="callout-body">{{ .Text }}</div>
+</div>
+  {{- end -}}
+{{- else -}}
+<blockquote>{{ .Text }}</blockquote>
+{{- end -}}

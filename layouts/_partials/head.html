@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-{{ $desc := cond .IsHome site.Params.description (.Description | default .Summary | plainify | truncate 150) }}
+{{ $desc := cond .IsHome (site.Params.description | default site.Title) (.Description | default .Summary | plainify | truncate 150) }}
 <meta name="description" content="{{ $desc }}">
 <meta property="og:title" content="{{ .Title | default site.Title }}">
 <meta property="og:description" content="{{ $desc }}">

@@ -63,6 +63,7 @@ a:hover { text-decoration-thickness: 2px; }
   padding-top: 36px; padding-bottom: 18px;
 }
 .site-title {
+  display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--hand);
   font-weight: 700;
   font-size: 2.4rem;
@@ -75,6 +76,8 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 0 4px;
 }
 .site-title:hover { text-decoration: none; }
+.site-logo { width: 40px; height: 40px; flex: none; transform: rotate(-6deg); transition: transform .25s ease; }
+.site-title:hover .site-logo { transform: rotate(4deg) scale(1.06); }
 .site-header nav { font-family: var(--hand); font-size: 1.6rem; font-weight: 700; }
 .site-header nav a { margin-left: 22px; color: var(--muted); text-decoration: none; }
 .site-header nav a:hover,
@@ -107,6 +110,13 @@ main.wrap { padding-bottom: 40px; }
   box-shadow: 0 2px 6px rgba(80, 60, 30, 0.10);
   transform: rotate(-0.6deg);
   max-width: 560px;
+}
+.intro { position: relative; }
+.intro::before {                /* 위쪽 마스킹테이프 */
+  content: ""; position: absolute; top: -11px; left: 50%;
+  width: 92px; height: 22px; transform: translateX(-50%) rotate(2deg);
+  background: rgba(181, 86, 47, 0.16);
+  border-left: 2px dotted rgba(181, 86, 47, 0.3); border-right: 2px dotted rgba(181, 86, 47, 0.3);
 }
 .intro-label { font-family: var(--hand); font-size: 1.45rem; font-weight: 700; margin: 0 0 4px; }
 .intro p { margin: 0 0 10px; }
@@ -224,4 +234,93 @@ a.tag:hover { background: rgba(181, 86, 47, 0.22); }
   .post-item { grid-template-columns: 1fr; gap: 0; }
   .page-title { font-size: 1.65rem; }
   .intro { transform: none; }
+}
+
+
+/* ───────── 추가 요소 ───────── */
+::selection { background: var(--highlight); color: var(--text); }
+
+.section-title .count { font-size: 1.05rem; font-weight: 400; margin-left: 6px; }
+.more { margin-top: 18px; font-family: var(--hand); font-size: 1.3rem; }
+.more a { text-decoration: none; }
+
+.post-item { transition: background .2s ease; border-radius: 6px; }
+.post-item:hover { background: rgba(251, 227, 154, 0.18); }
+.post-item-meta { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.post-item-meta .tags { margin: 0; }
+.reading { font-family: var(--hand); font-size: 1.15rem; color: var(--muted); font-weight: 700; }
+.post-date .reading { color: var(--muted); }
+
+.lede { font-size: 1.08rem; color: var(--muted); margin: 0 0 14px; line-height: 1.8; }
+
+/* 목차 */
+.toc {
+  margin: 28px 0 8px; padding: 14px 20px 10px;
+  border: 1.5px dashed var(--line); border-radius: 8px;
+  font-size: 0.95rem;
+}
+.toc-label { font-family: var(--hand); font-weight: 700; font-size: 1.35rem; color: var(--accent); }
+.toc ul { list-style: none; margin: 4px 0; padding-left: 0; }
+.toc ul ul { padding-left: 1.2em; }
+.toc li { margin: 2px 0; }
+.toc a { color: var(--text); text-decoration: none; }
+.toc a:hover { color: var(--accent); }
+
+/* 수학 상자 (Obsidian callout) */
+.callout {
+  --c: var(--muted); --c-bg: rgba(138, 125, 109, 0.07);
+  position: relative;
+  margin: 1.8em 0; padding: 14px 20px 6px 22px;
+  background: var(--c-bg);
+  border-left: 4px solid var(--c);
+  border-radius: 2px 8px 8px 2px;
+}
+.callout-def   { --c: #3f7d6b; --c-bg: rgba(63, 125, 107, 0.08); }
+.callout-thm   { --c: var(--accent); --c-bg: rgba(181, 86, 47, 0.07); }
+.callout-proof { --c: var(--line); --c-bg: transparent; border-left-style: dashed; padding-top: 8px; }
+.callout-ex    { --c: #6a6fae; --c-bg: rgba(106, 111, 174, 0.07); }
+.callout-warn  { --c: #c0392b; --c-bg: rgba(192, 57, 43, 0.07); }
+.callout-q     { --c: #b88a1e; --c-bg: rgba(251, 227, 154, 0.25); }
+.callout-head { margin-bottom: 4px; line-height: 1.5; }
+.callout-label {
+  font-family: var(--hand); font-weight: 700; font-size: 1.35rem; color: var(--c);
+}
+.callout-proof .callout-label { color: var(--muted); }
+.callout-title { font-weight: 700; }
+.callout-title::before { content: "("; color: var(--muted); font-weight: 400; }
+.callout-title::after  { content: ")"; color: var(--muted); font-weight: 400; }
+.callout-thm .callout-body { font-style: normal; }
+.callout-body > :last-child { margin-bottom: 0.8em; }
+.callout-proof .callout-body::after {      /* 증명 끝 ∎ */
+  content: "∎"; display: block; text-align: right; color: var(--muted); margin: -0.6em 0 6px;
+}
+details.callout > summary { cursor: pointer; list-style: none; }
+details.callout > summary::-webkit-details-marker { display: none; }
+details.callout > summary::after { content: " ▾"; color: var(--muted); font-size: 0.85em; }
+details.callout:not([open]) > summary::after { content: " ▸"; }
+details.callout:not([open]) { padding-bottom: 10px; }
+
+/* 각주 */
+.content sup a { text-decoration: none; font-weight: 700; padding: 0 1px; }
+.content .footnotes {
+  margin-top: 3em; padding-top: 10px; font-size: 0.9rem; color: var(--muted);
+  border-top: 1.5px dashed var(--line);
+}
+.content .footnotes hr { display: none; }
+
+/* 글 끝 */
+.post-end { margin-top: 48px; text-align: right; font-family: var(--hand); font-size: 1.25rem; font-weight: 700; }
+.post-end a { text-decoration: none; color: var(--muted); }
+.post-end a:hover { color: var(--accent); }
+.post-nav a { display: flex; flex-direction: column; max-width: 48%; color: var(--text); }
+.post-nav a small { color: var(--muted); font-size: 1rem; }
+.post-nav a:hover { color: var(--accent); }
+.post-nav .next { text-align: right; margin-left: auto; }
+.post-end + .post-nav { margin-top: 16px; }
+
+.footer-moon { color: var(--accent); margin-right: 4px; }
+
+@media (max-width: 640px) {
+  .site-logo { width: 32px; height: 32px; }
+  .callout { padding: 12px 14px 4px 16px; }
 }
