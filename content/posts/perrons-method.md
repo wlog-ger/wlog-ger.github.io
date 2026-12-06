@@ -1,5 +1,5 @@
 ---
-title: "Perron's method"
+title: "Perron's method (English)"
 date: 2026-12-06
 description: "Solve the Dirichlet problem by taking the supremum of every subharmonic function below the boundary data — and see what can go wrong at the boundary."
 tags: ["PDE", "harmonic function", "Perron's method"]

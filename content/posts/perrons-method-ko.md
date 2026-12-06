@@ -1,5 +1,5 @@
 ---
-title: "Perron's method"
+title: "Perron's method (한국어)"
 date: 2026-12-06
 description: "경계값 아래에 놓인 subharmonic function을 전부 모아 그 supremum을 잡으면 Dirichlet problem의 해가 된다. 그리고 경계에서는 무엇이 잘못될 수 있는지."
 tags: ["PDE", "harmonic function", "Perron's method"]
