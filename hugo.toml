@@ -7,7 +7,7 @@ enableEmoji = false
 
 [params]
   description = "수학을 기사로 읽습니다"
-  author = "김혜윤"
+  author = "wlog-ger"
 
 [pagination]
   pagerSize = 10
