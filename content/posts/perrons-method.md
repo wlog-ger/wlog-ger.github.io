@@ -1,10 +1,13 @@
 ---
 title: "경계만 알면 안쪽을 채울 수 있을까: Perron's method"
 date: 2026-12-06
-description: "가능한 후보를 전부 모아 그중 가장 큰 것을 고르면, 그게 답이 된다."
-tags: ["PDE", "harmonic function", "Perron's method"]
+description: 가능한 후보를 전부 모아 그중 가장 큰 것을 고르면, 그게 답이 된다.
+tags:
+  - PDE
+  - harmonic function
+  - Perron's method
 toc: true
-draft: true
+draft: false
 ---
 
 <!--
